@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" href="fonts/NEOPIXEL-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="fonts/GOTHIC.TTF" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/GOTHICB.TTF" as="font" type="font/ttf" crossorigin>
+  <title>Профиль — LddStore</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-bar">
+      <a href="index.html" class="header-logo" aria-label="LddStore — на главную">
+        <img src="images/logo_l.svg" alt="Логотип магазина электроники LddStore" width="44" height="44">
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="product.html">Товар дня</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="cart.html" class="icon-link" aria-label="Корзина">
+          <img src="images/cart.svg" alt="" width="20" height="20">
+        </a>
+        <a href="profile.html" class="icon-link" aria-current="page" aria-label="Профиль">
+          <img src="images/user.svg" alt="" width="20" height="20">
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section-block">
+    <h1 class="page-heading">Профиль покупателя</h1>
+
+    <section id="auth-forms" class="two-col" aria-label="Вход и регистрация">
+      <form id="login-form" class="card" novalidate>
+        <h2>Вход</h2>
+        <div class="form-field">
+          <label for="login-email">E-mail</label>
+          <input id="login-email" type="email" name="email" class="field-input" required>
+        </div>
+        <div class="form-field">
+          <label for="login-password">Пароль</label>
+          <input id="login-password" type="password" name="password" class="field-input" required>
+        </div>
+        <button type="submit" class="btn btn-accent">Войти</button>
+        <p class="field-error" id="login-error" aria-live="polite"></p>
+      </form>
+
+      <form id="register-form" class="card" novalidate>
+        <h2>Регистрация</h2>
+        <div class="form-field">
+          <label for="register-name">Имя</label>
+          <input id="register-name" type="text" name="name" class="field-input" minlength="2" required>
+        </div>
+        <div class="form-field">
+          <label for="register-email">E-mail</label>
+          <input id="register-email" type="email" name="email" class="field-input" required>
+        </div>
+        <div class="form-field">
+          <label for="register-password">Пароль</label>
+          <input id="register-password" type="password" name="password" class="field-input" minlength="6" required>
+        </div>
+        <button type="submit" class="btn btn-accent">Создать аккаунт</button>
+        <p class="field-error" id="register-error" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="account-area" class="two-col hidden" aria-label="Личный кабинет">
+      <section class="card" aria-labelledby="account-heading">
+        <h2 id="account-heading">Учётная запись</h2>
+        <p id="profile-info"></p>
+        <button type="button" id="logout-btn" class="btn btn-surface">Выйти</button>
+      </section>
+
+      <section class="card" aria-labelledby="orders-heading">
+        <h2 id="orders-heading">История заказов</h2>
+        <ul id="orders-list"></ul>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>LddStore · Вариант № 3 — Магазин электроники</p>
+      <nav class="footer-links" aria-label="Навигация в подвале">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="product.html">Товар дня</a>
+        <a href="cart.html">Корзина</a>
+        <a href="profile.html">Профиль</a>
+        <a href="faq.html">FAQ и контакты</a>
+        <a href="404.html">404</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/auth.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" href="fonts/NEOPIXEL-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="fonts/GOTHIC.TTF" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/GOTHICB.TTF" as="font" type="font/ttf" crossorigin>
+  <title>Каталог — LddStore</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-bar">
+      <a href="index.html" class="header-logo" aria-label="LddStore — на главную">
+        <img src="images/logo_l.svg" alt="Логотип магазина электроники LddStore" width="44" height="44">
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html" aria-current="page">Каталог</a></li>
+          <li><a href="product.html">Товар дня</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="cart.html" class="icon-link" aria-label="Корзина">
+          <img src="images/cart.svg" alt="" width="20" height="20">
+        </a>
+        <a href="profile.html" class="icon-link" aria-label="Профиль">
+          <img src="images/user.svg" alt="" width="20" height="20">
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section-block">
+    <h1 class="page-heading">Каталог электроники</h1>
+
+    <div class="catalog-grid">
+      <aside class="filters-col" aria-label="Мультифильтр товаров">
+        <h2>Фильтр по параметрам</h2>
+        <form action="catalog.html" method="get" novalidate>
+          <fieldset class="filter-group">
+            <legend>Категория</legend>
+            <label class="check-item"><input type="checkbox" name="cat" value="smartphones"> Смартфоны</label>
+            <label class="check-item"><input type="checkbox" name="cat" value="laptops"> Ноутбуки</label>
+            <label class="check-item"><input type="checkbox" name="cat" value="audio"> Аудио</label>
+            <label class="check-item"><input type="checkbox" name="cat" value="watches"> Умные часы</label>
+            <label class="check-item"><input type="checkbox" name="cat" value="tablets"> Планшеты</label>
+            <label class="check-item"><input type="checkbox" name="cat" value="monitors"> Мониторы</label>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend>Бренд</legend>
+            <label class="check-item"><input type="checkbox" name="brand" value="samsung"> Samsung</label>
+            <label class="check-item"><input type="checkbox" name="brand" value="apple"> Apple</label>
+            <label class="check-item"><input type="checkbox" name="brand" value="asus"> ASUS</label>
+            <label class="check-item"><input type="checkbox" name="brand" value="sony"> Sony</label>
+            <label class="check-item"><input type="checkbox" name="brand" value="xiaomi"> Xiaomi</label>
+            <label class="check-item"><input type="checkbox" name="brand" value="lg"> LG</label>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend>Цена, ₽</legend>
+            <div class="input-row">
+              <input type="number" class="field-input" name="min_price" placeholder="От" min="0" aria-label="Цена от">
+              <input type="number" class="field-input" name="max_price" placeholder="До" min="0" aria-label="Цена до">
+            </div>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend>Наличие</legend>
+            <label class="check-item"><input type="checkbox" name="stock" value="1" checked> Только в наличии</label>
+          </fieldset>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-accent">Применить</button>
+            <button type="reset" class="btn btn-surface">Сбросить</button>
+          </div>
+          <p class="muted-note">Динамическая фильтрация, сортировка и пересчёт валют работают в ПР № 2.</p>
+        </form>
+      </aside>
+
+      <section class="catalog-items-col" aria-label="Список товаров">
+        <div class="currency-bar">
+          <label for="currency-select" class="currency-label">Валюта цен:</label>
+          <select id="currency-select" class="field-input currency-select">
+            <option value="RUB">RUB (₽)</option>
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+          </select>
+          <div id="currency-status" class="currency-rates" aria-live="polite">
+            <span class="currency-loading">Загрузка курсов ЦБ РФ…</span>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <span>Позиций в каталоге: <strong>12</strong></span>
+          <span id="results-count" aria-live="polite"></span>
+          <label>
+            Сортировка:
+            <select id="sort-select" class="field-input" name="sort">
+              <option value="popular">По популярности</option>
+              <option value="price_asc">Сначала дешевле</option>
+              <option value="price_desc">Сначала дороже</option>
+            </select>
+          </label>
+        </div>
+
+        <p id="catalog-status" class="form-status">Загрузка каталога с сервера...</p>
+        <div class="featured-grid">
+
+          <article class="card product-item"
+                   data-category="smartphones"
+                   data-brand="apple"
+                   data-price="78900"
+                   data-stock="true">
+            <img src="images/orig.png" alt="Смартфон Apple iPhone 15" class="product-thumb" width="400" height="300">
+            <span class="card-tag">Смартфоны · Apple</span>
+            <h3><a href="product.html">Apple iPhone 15 128 ГБ</a></h3>
+            <p>Дисплей 6.1&quot; OLED, чип A16 Bionic, разъём USB-C и улучшенная камера.</p>
+            <div class="card-footer">
+              <span class="price" data-base-price="78900">78 900 ₽</span>
+              <a href="product.html" class="btn btn-surface">Подробнее</a>
+            </div>
+          </article>
+
+          <article class="card product-item"
+                   data-category="laptops"
+                   data-brand="asus"
+                   data-price="94500"
+                   data-stock="true">
+            <img src="images/3467561.png" alt="Ноутбук ASUS Zenbook 14 OLED" class="product-thumb" width="400" height="300">
+            <span class="card-tag">Ноутбуки · ASUS</span>
+            <h3><a href="product.html">ASUS Zenbook 14 OLED</a></h3>
+            <p>Процессор Core Ultra 7, 16 ГБ ОЗУ, SSD 512 ГБ и лёгкий металлический корпус.</p>
+            <div class="card-footer">
+              <span class="price" data-base-price="94500">94 500 ₽</span>
+              <a href="product.html" class="btn btn-surface">Подробнее</a>
+            </div>
+          </article>
+
+          <article class="card product-item"
+                   data-category="laptops"
+                   data-brand="apple"
+                   data-price="114900"
+                   data-stock="true">
+            <img src="images/orig2.png" alt="Ноутбук Apple MacBook Air 13 M3" class="product-thumb" width="400" height="300">
+            <span class="card-tag">Ноутбуки · Apple</span>
+            <h3><a href="product.html">Apple MacBook Air 13 M3</a></h3>
+            <p>Чип M3, 8 ГБ ОЗУ, SSD 256 ГБ, бесшумное охлаждение и долгая автономность.</p>
+            <div class="card-footer">
+              <span class="price" data-base-price="114900">114 900 ₽</span>
+              <a href="product.html" class="btn btn-surface">Подробнее</a>
+            </div>
+          </article>
+
+          <article class="card product-item"
+                   data-category="audio"
+                   data-brand="sony"
+                   data-price="31900"
+                   data-stock="true">
+            <img src="images/orig (1).png" alt="Беспроводные наушники Sony WH-1000XM5 с чехлом" class="product-thumb" width="400" height="300">
+            <span class="card-tag">Аудио · Sony</span>
+            <h3><a href="product.html">Sony WH-1000XM5</a></h3>
+            <p>Полноразмерные наушники с активным шумоподавлением и до 30 часов работы.</p>
+            <div class="card-footer">
+              <span class="price" data-base-price="31900">31 900 ₽</span>
+              <a href="product.html" class="btn btn-surface">Подробнее</a>
+            </div>
+          </article>
+
+          <article class="card product-item"
+                   data-category="audio"
+                   data-brand="samsung"
+                   data-price="14990"
+                   data-stock="true">
+            <img src="images/0v9fntlyv2tlr2bb7x7u3y7on8xyrsi0.png" alt="Беспроводные наушники Samsung Galaxy Buds2 Pro в кейсе" class="product-thumb" width="400" height="300">
+            <span class="card-tag">Аудио · Samsung</span>
+            <h3><a href="product.html">Samsung Galaxy Buds2 Pro</a></h3>
+            <p>Беспроводные наушники с шумоподавлением, чистым звуком и защитой IPX7.</p>
+            <div class="card-footer">
+              <span class="price" data-base-price="14990">14 990 ₽</span>
+              <a href="product.html" class="btn btn-surface">Подробнее</a>
+            </div>
+          </article>
+
+          <article class="card product-item"
+                   data-category="watches"
+                   data-brand="apple"
+                   data-price="42990"
+                   data-stock="true">
+            <img src="images/7669795536.png" alt="Умные часы Apple Watch Series 9" class="product-thumb" width="400" height="300">
+            <span class="card-tag">Умные часы · Apple</span>
+            <h3><a href="product.html">Apple Watch Series 9 45 мм</a></h3>
+            <p>Датчики пульса и активности, встроенный GPS и яркий дисплей Always-On.</p>
+            <div class="card-footer">
+              <span class="price" data-base-price="42990">42 990 ₽</span>
+              <a href="product.html" class="btn btn-surface">Подробнее</a>
+            </div>
+          </article>
+
+          <article class="card product-item"
+                   data-category="watches"
+                   data-brand="samsung"
+                   data-price="24500"
+                   data-stock="true">
+            <img src="images/b0.png" alt="Умные часы Samsung Galaxy Watch6" class="product-thumb" width="400" height="300">
+            <span class="card-tag">Умные часы · Samsung</span>
+            <h3><a href="product.html">Samsung Galaxy Watch6 44 мм</a></h3>
+            <p>Яркий AMOLED-экран, расширенный анализ сна и удобный трекер тренировок.</p>
+            <div class="card-footer">
+              <span class="price" data-base-price="24500">24 500 ₽</span>
+              <a href="product.html" class="btn btn-surface">Подробнее</a>
+            </div>
+          </article>
+
+          <article class="card product-item"
+                   data-category="tablets"
+                   data-brand="xiaomi"
+                   data-price="34490"
+                   data-stock="true">
+            <img src="images/orig (2).png" alt="Планшет Xiaomi Pad 6" class="product-thumb" width="400" height="300">
+            <span class="card-tag">Планшеты · Xiaomi</span>
+            <h3><a href="product.html">Xiaomi Pad 6 8/256 ГБ</a></h3>
+            <p>Экран 11&quot; с частотой 144 Гц, производительный чип и батарея 8840 мА·ч.</p>
+            <div class="card-footer">
+              <span class="price" data-base-price="34490">34 490 ₽</span>
+              <a href="product.html" class="btn btn-surface">Подробнее</a>
+            </div>
+          </article>
+
+          <article class="card product-item"
+                   data-category="tablets"
+                   data-brand="apple"
+                   data-price="64900"
+                   data-stock="true">
+            <img src="apple_ipad_air.png" alt="Планшет Apple iPad Air 11 M2" class="product-thumb" width="400" height="300">
+            <span class="card-tag">Планшеты · Apple</span>
+            <h3><a href="product.html">Apple iPad Air 11 M2 128 ГБ</a></h3>
+            <p>Дисплей 11&quot;, чип M2, поддержка стилуса и быстрая работа с графикой.</p>
+            <div class="card-footer">
+              <span class="price" data-base-price="64900">64 900 ₽</span>
+              <a href="product.html" class="btn btn-surface">Подробнее</a>
+            </div>
+          </article>
+
+          <article class="card product-item"
+                   data-category="monitors"
+                   data-brand="lg"
+                   data-price="36800"
+                   data-stock="true">
+            <img src="images/DZ-04.png" alt="Монитор LG UltraGear 27GP850" class="product-thumb" width="400" height="300">
+            <span class="card-tag">Мониторы · LG</span>
+            <h3><a href="product.html">LG UltraGear 27GP850</a></h3>
+            <p>27&quot; Nano IPS, разрешение QHD, частота 165 Гц и время отклика 1 мс.</p>
+            <div class="card-footer">
+              <span class="price" data-base-price="36800">36 800 ₽</span>
+              <a href="product.html" class="btn btn-surface">Подробнее</a>
+            </div>
+          </article>
+
+          <article class="card product-item"
+                   data-category="monitors"
+                   data-brand="asus"
+                   data-price="33200"
+                   data-stock="true">
+            <img src="images/ASUS-ProArt-PA278QV.png" alt="Монитор ASUS ProArt PA278QV" class="product-thumb" width="400" height="300">
+            <span class="card-tag">Мониторы · ASUS</span>
+            <h3><a href="product.html">ASUS ProArt PA278QV</a></h3>
+            <p>27&quot; IPS-монитор с точной цветопередачей для работы с фото и видео.</p>
+            <div class="card-footer">
+              <span class="price" data-base-price="33200">33 200 ₽</span>
+              <a href="product.html" class="btn btn-surface">Подробнее</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>LddStore · Вариант № 3 — Магазин электроники</p>
+      <nav class="footer-links" aria-label="Навигация в подвале">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="product.html">Товар дня</a>
+        <a href="cart.html">Корзина</a>
+        <a href="profile.html">Профиль</a>
+        <a href="faq.html">FAQ и контакты</a>
+        <a href="404.html">404</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/catalog.js"></script>
+</body>
+</html>

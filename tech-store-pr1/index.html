@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" href="fonts/NEOPIXEL-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="fonts/GOTHIC.TTF" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/GOTHICB.TTF" as="font" type="font/ttf" crossorigin>
+  <title>LddStore — Магазин электроники</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-bar">
+      <a href="index.html" class="header-logo" aria-label="LddStore — на главную">
+        <img src="images/logo_l.svg" alt="Логотип магазина электроники LddStore" width="44" height="44">
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="index.html" aria-current="page">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="product.html">Товар дня</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="cart.html" class="icon-link" aria-label="Корзина">
+          <img src="images/cart.svg" alt="" width="20" height="20">
+        </a>
+        <a href="profile.html" class="icon-link" aria-label="Профиль">
+          <img src="images/user.svg" alt="" width="20" height="20">
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-stage container" aria-labelledby="hero-heading">
+      <div class="hero-phone-layer">
+        <img
+          src="images/Untitled-1-compressed.png"
+          alt="Смартфон с надписью Форма нового поколения и логотипом LddStore"
+          class="hero-phone-img"
+          width="960"
+          height="780"
+        >
+      </div>
+
+      <div class="hero-foreground">
+        <div class="hero-title-wrap">
+          <h1 id="hero-heading" class="hero-title">
+            <span class="accent">Ldd</span><span>Store</span>
+          </h1>
+        </div>
+
+        <p class="hero-caption">
+          Подбирайте гаджеты сразу по нескольким параметрам и сравнивайте характеристики в одном каталоге.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-block container" aria-labelledby="featured-heading">
+      <div class="section-header">
+        <h2 id="featured-heading">Подборка товаров</h2>
+        <a href="catalog.html">Весь каталог →</a>
+      </div>
+
+      <div class="featured-grid">
+        <article class="card">
+          <span class="card-tag">Смартфоны · Samsung</span>
+          <h3><a href="product.html">Samsung Galaxy S24 8/256 ГБ</a></h3>
+          <p>Экран 6.2&quot; AMOLED 120 Гц, камера 50 Мп, защита IP68.</p>
+          <div class="card-footer">
+            <span class="price">69 990 ₽</span>
+            <a href="product.html" class="btn btn-surface">Подробнее</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Ноутбуки · ASUS</span>
+          <h3><a href="product.html">ASUS Zenbook 14 OLED</a></h3>
+          <p>Core Ultra 7, 16 ГБ ОЗУ, SSD 512 ГБ и лёгкий корпус.</p>
+          <div class="card-footer">
+            <span class="price">94 500 ₽</span>
+            <a href="product.html" class="btn btn-surface">Подробнее</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Аудио · Sony</span>
+          <h3><a href="product.html">Sony WH-1000XM5</a></h3>
+          <p>Активное шумоподавление и автономность до 30 часов.</p>
+          <div class="card-footer">
+            <span class="price">31 900 ₽</span>
+            <a href="product.html" class="btn btn-surface">Подробнее</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Умные часы · Apple</span>
+          <h3><a href="product.html">Apple Watch Series 9 45 мм</a></h3>
+          <p>Датчики пульса и активности, GPS, Always-On дисплей.</p>
+          <div class="card-footer">
+            <span class="price">42 990 ₽</span>
+            <a href="product.html" class="btn btn-surface">Подробнее</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Планшеты · Xiaomi</span>
+          <h3><a href="product.html">Xiaomi Pad 6 8/256 ГБ</a></h3>
+          <p>Экран 11&quot; 144 Гц, чип Snapdragon 870, батарея 8840 мА·ч.</p>
+          <div class="card-footer">
+            <span class="price">34 490 ₽</span>
+            <a href="product.html" class="btn btn-surface">Подробнее</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Мониторы · LG</span>
+          <h3><a href="product.html">LG UltraGear 27GP850</a></h3>
+          <p>27&quot; Nano IPS, разрешение QHD, 165 Гц, 1 мс.</p>
+          <div class="card-footer">
+            <span class="price">36 800 ₽</span>
+            <a href="product.html" class="btn btn-surface">Подробнее</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>LddStore · Вариант № 3 — Магазин электроники</p>
+      <nav class="footer-links" aria-label="Навигация в подвале">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="product.html">Товар дня</a>
+        <a href="cart.html">Корзина</a>
+        <a href="profile.html">Профиль</a>
+        <a href="faq.html">FAQ и контакты</a>
+        <a href="404.html">404</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
